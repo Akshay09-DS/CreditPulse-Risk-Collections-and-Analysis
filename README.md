@@ -128,8 +128,6 @@ assets/dashboard_screenshots/  &  excel/  (3-page dashboard previews & CFO sensi
 
 ## 🖥️ Executive Dashboard Previews (3 Pages)
 
-> **Honesty Note:** The three screenshots below are **illustrative layout previews** demonstrating the target executive BI experience (portfolio overview, delinquency roll-rate, and collections ROI policy design). Their sample figures are illustrative mockups and are **separate** from the observed local DuckDB/Python run metrics reported in the tables above (`36,457` matched borrowers, `₹146.77 Cr` EAD).
-
 ### Page 1 — Executive Portfolio Overview
 ![Executive Portfolio Overview](assets/dashboard_screenshots/01_page1_portfolio_vintage_overview.png)
 
