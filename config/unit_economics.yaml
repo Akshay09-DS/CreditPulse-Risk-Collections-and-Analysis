@@ -1,0 +1,45 @@
+# CreditPulse unit economics & pipeline configuration
+# Illustrative personal credit-line assumptions for portfolio modeling (INR)
+
+paths:
+  raw_applications: "data/raw/application_record.csv"
+  raw_credit_records: "data/raw/credit_record.csv"
+  duckdb_path: "data/processed/creditpulse.duckdb"
+  processed_dir: "data/processed"
+  exports_dir: "data/exports"
+
+portfolio_economics:
+  annual_interest_rate_apr: 0.24      # 24% illustrative retail revolving credit APR
+  cost_of_funds_rate: 0.085           # 8.5% annual funding cost
+  base_ead_multiplier_of_monthly_income: 2.5
+  min_ead_inr: 25000
+  max_ead_inr: 350000
+  loss_given_default_lgd: 0.75        # 75% net principal loss on unrecovered write-off
+
+delinquency_rules:
+  # Kaggle STATUS mapping: 0=1-29 DPD, 1=30-59, 2=60-89, 3=90-119, 4=120-149, 5=150+/write-off
+  bad_status_codes: ["2", "3", "4", "5"]   # DPD 60+ default definition
+  severe_default_codes: ["3", "4", "5"]    # DPD 90+ GNPA / write-off tier
+  max_mob_window: 24                       # First 24 Months-on-Book for vintage curves
+
+collections_tiers:
+  tier_0_no_action:
+    cost_inr: 0
+    recovery_lift_pct: 0.00
+    label: "Self-Cure / No Outreach"
+  tier_1_digital_nudge:
+    cost_inr: 15
+    recovery_lift_pct: 0.06
+    label: "WhatsApp / IVR Reminder"
+  tier_2_tele_calling:
+    cost_inr: 120
+    recovery_lift_pct: 0.14
+    label: "Soft Tele-Calling"
+  tier_3_field_visit:
+    cost_inr: 650
+    recovery_lift_pct: 0.26
+    label: "Field Agent Visit"
+
+model:
+  random_seed: 42
+  test_size: 0.25

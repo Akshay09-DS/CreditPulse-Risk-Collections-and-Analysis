@@ -1,0 +1,9 @@
+# Local source data and generated warehouse files
+/data/raw/*.csv
+/data/processed/*.duckdb
+/data/processed/*.parquet
+/data/exports/*.csv
+
+# Generated models and business deliverables
+/models/*.joblib
+/models/model_evaluation_metrics.json
