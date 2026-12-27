@@ -171,7 +171,7 @@ Every assumption, schema field, and data quirk is documented transparently:
 
 - **Data Analysis & Modeling:** Python 3, Pandas, NumPy, Scikit-Learn (`Pipeline`, `ColumnTransformer`, `RandomForestClassifier`), Joblib
 - **Data Storage & SQL:** DuckDB, Apache Parquet (`pyarrow`), SQL (`CTEs`, `FILTER`, `GROUP BY`, window functions)
-- **Visualization & Reporting:** Matplotlib, Seaborn · *Power BI & Excel layer upcoming*
+- **Visualization & Reporting:** Matplotlib, Seaborn · *Power BI & Excel 
 - **Engineering Hygiene:** YAML config (`config/unit_economics.yaml`), `pytest` automated data-integrity & config tests, modular `run_pipeline.py` orchestrator
 
 ---
